@@ -821,6 +821,88 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+
+/* 5,603 priority word progress card */
+.wcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px 12px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+.wcard-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.wcard-title { font-size: 14px; font-weight: 800; }
+.wcard-total {
+  font-family: "JetBrains Mono", Pretendard, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.wrow { margin-bottom: 10px; }
+.wrow:last-of-type { margin-bottom: 6px; }
+.wrow-top { display: flex; align-items: baseline; gap: 6px; font-size: 13px; margin-bottom: 4px; }
+.wrank { font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+.wrank.r1 { color: var(--gold); }
+.wrank.r2 { color: var(--hufs); }
+.wrank.r3 { color: var(--cau); }
+.wname { flex: 1; min-width: 0; font-weight: 700; }
+.wname em { display: block; font-style: normal; font-weight: 500; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+.wnum {
+  font-family: "JetBrains Mono", Pretendard, sans-serif;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.wbar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.wbar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.25s ease; }
+.wbar-fill.f1 { background: linear-gradient(90deg, #C9AB72, #8B6F4E); }
+.wbar-fill.f2 { background: linear-gradient(90deg, #4CC2CE, var(--hufs)); }
+.wbar-fill.f3 { background: linear-gradient(90deg, #84AEEB, var(--cau)); }
+.wfoot { font-size: 11px; color: var(--ink-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+/* Archive of previous plan (12/24 ~ 12/25) */
+.archive-card { margin-top: 12px; padding: 0; overflow: hidden; }
+.archive-sum {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  min-height: 48px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 800;
+  list-style: none;
+  color: var(--ink);
+}
+.archive-sum::-webkit-details-marker { display: none; }
+.arc-badge {
+  font-family: "JetBrains Mono", Pretendard, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.archive-desc { padding: 0 16px 10px; margin: 0; font-size: 12px; color: var(--ink-muted); }
+.arc-day { padding: 2px 16px 14px; border-top: 1px solid var(--line); }
+.arc-head { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 8px; }
+.arc-date { font-family: "JetBrains Mono", Pretendard, sans-serif; font-size: 11.5px; font-weight: 700; color: var(--gold); }
+.arc-title { font-size: 14px; font-weight: 800; }
+.arc-note { margin-top: 8px; font-size: 12.5px; color: var(--ink-muted); background: var(--surface-2); border-radius: 10px; padding: 8px 10px; white-space: pre-wrap; }
+
 @media (min-width: 720px) {
   .wrap { padding: 20px 24px calc(44px + env(safe-area-inset-bottom)); }
   .hero { padding: 22px 24px 20px; }
@@ -848,10 +930,10 @@ html, body {
       <div class="hero-meta">
         <div class="hero-school">한국외대 서울캠퍼스<br><span style="white-space:nowrap;">일반편입 영어통번역학과</span></div>
         <h1 class="hero-title">개같이 합격하는<br><span style="white-space:nowrap;">한국외대 플랜</span></h1>
-        <div class="hero-id">최근 5개년 집중 (10회분)</div>
+        <div class="hero-id">최종 단어장 5,603개 (502→201→301)</div>
       </div>
       <div class="hero-dday-box">
-        <div class="hero-dday-num" id="hero-dday">D-24</div>
+        <div class="hero-dday-num" id="hero-dday">D-22</div>
         <div class="hero-dday-sub">2027.01.17 (일)</div>
       </div>
     </div>
@@ -859,7 +941,7 @@ html, body {
     <div class="hero-stats">
       <div class="stat-pill">
         <div class="stat-k">중앙대 필기</div>
-        <div class="stat-v" id="hero-cau">D-18</div>
+        <div class="stat-v" id="hero-cau">D-15</div>
       </div>
       <div class="stat-pill">
         <div class="stat-k">전체 체크</div>
@@ -867,18 +949,50 @@ html, body {
       </div>
       <div class="stat-pill">
         <div class="stat-k">완주한 날</div>
-        <div class="stat-v" id="hero-days">0 / 25</div>
+        <div class="stat-v" id="hero-days">0 / 23</div>
       </div>
     </div>
 
     <div class="hero-bar-wrap">
       <div class="hero-bar-label">
-        <span>전체 합격 게이지</span>
+        <span>최종 단어장 5,603개 진도</span>
         <span id="hero-pct">0%</span>
       </div>
       <div class="bar-track"><div class="bar-fill" id="hero-bar" style="width:0%"></div></div>
     </div>
   </header>
+
+  <div class="wcard" id="word-card" aria-label="5,603단어 우선순위 진도">
+    <div class="wcard-head">
+      <div class="wcard-title">🎯 최종 단어장 5,603개 우선순위 진도</div>
+      <div class="wcard-total" id="w-total">0 / 5,603 (0%)</div>
+    </div>
+    <div class="wrow">
+      <div class="wrow-top">
+        <span class="wrank r1">🥇 1순위</span>
+        <span class="wname">LT502 전체 <em>001~620 · 시험지 24쪽 · 시험지 반 쪽(2단) = 90개</em></span>
+        <span class="wnum" id="w-num-1">0 / 4,320</span>
+      </div>
+      <div class="wbar"><div class="wbar-fill f1" id="w-bar-1"></div></div>
+    </div>
+    <div class="wrow">
+      <div class="wrow-top">
+        <span class="wrank r2">🥈 2순위</span>
+        <span class="wname">LT201 (502 제외) <em>본문 950 + 복습 12 = 962 · 시험지 6쪽</em></span>
+        <span class="wnum" id="w-num-2">0 / 962</span>
+      </div>
+      <div class="wbar"><div class="wbar-fill f2" id="w-bar-2"></div></div>
+    </div>
+    <div class="wrow">
+      <div class="wrow-top">
+        <span class="wrank r3">🥉 3순위</span>
+        <span class="wname">LT301 (502·201 제외) <em>본문 313 + 복습 8 = 321 · 시험지 2쪽</em></span>
+        <span class="wnum" id="w-num-3">0 / 321</span>
+      </div>
+      <div class="wbar"><div class="wbar-fill f3" id="w-bar-3"></div></div>
+    </div>
+    <div class="wfoot" id="w-pages">시험지 0 / 32쪽 · 양면 16장</div>
+  </div>
 
   <div class="di-banner">
     <img class="di-avatar" src="monggu-marine.png" alt="해병대 조교 몽구">
@@ -889,6 +1003,14 @@ html, body {
   </div>
 
   <div class="milestones">
+    <div class="ms-chip">
+      <div class="ms-date">12.26 ~ 01.05</div>
+      <div class="ms-text">🥇 LT502 4,320개 1회독</div>
+    </div>
+    <div class="ms-chip">
+      <div class="ms-date">01.06 ~ 01.09</div>
+      <div class="ms-text">🥈 201 962 · 🥉 301 321</div>
+    </div>
     <div class="ms-chip cau">
       <div class="ms-date">01.10 (일)</div>
       <div class="ms-text">중앙대 필기</div>
@@ -909,7 +1031,7 @@ html, body {
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">오늘</button>
-    <button class="tab-btn" data-tab="all" onclick="switchTab('all')">25일 전체</button>
+    <button class="tab-btn" data-tab="all" onclick="switchTab('all')">23일 전체</button>
     <button class="tab-btn" data-tab="check" onclick="switchTab('check')">전략·준비물</button>
   </nav>
 
@@ -921,7 +1043,7 @@ html, body {
       <div>
         <div class="card">
           <label class="note-label" for="day-note">오늘 한 줄 기록 / 헷갈린 포인트</label>
-          <textarea class="note-input" id="day-note" placeholder="예: 2022 기출 시간 5분 부족, 논리 파트 오답 3개 다시 보기"></textarea>
+          <textarea class="note-input" id="day-note" placeholder="예: LT502 p.1~2에서 모르는 것만 ⭐ 24개 / 2022 기출 시간 5분 부족"></textarea>
           <div class="note-saved" id="note-saved"></div>
         </div>
       </div>
@@ -931,6 +1053,7 @@ html, body {
   <!-- ALL DAYS PANEL -->
   <section class="panel" id="panel-all">
     <div id="all-phases"></div>
+    <div id="archive"></div>
   </section>
 
   <!-- STRATEGY & CHECKLIST PANEL -->
@@ -969,41 +1092,43 @@ html, body {
     </div>
 
     <div class="card">
-      <h2 class="section-title">로트어휘 최종 구성 (중복 0개 깔끔!)</h2>
+      <h2 class="section-title">최종 단어장 1~3순위 구성 (5,603개)</h2>
       <div class="exam-grid">
         <div class="exam-box">
           <div class="eb-k">총 고유 단어</div>
-          <div class="eb-v">11,430개</div>
+          <div class="eb-v">5,603개</div>
         </div>
         <div class="exam-box">
-          <div class="eb-k">LT101~601</div>
-          <div class="eb-v">10,979개</div>
+          <div class="eb-k">🥇 1순위 LT502</div>
+          <div class="eb-v">4,320개</div>
         </div>
         <div class="exam-box">
-          <div class="eb-k">외대 신규단어</div>
-          <div class="eb-v">451개</div>
+          <div class="eb-k">🥈 2순위 LT201</div>
+          <div class="eb-v">950+12</div>
         </div>
         <div class="exam-box">
-          <div class="eb-k">상호 중복</div>
-          <div class="eb-v">0개</div>
+          <div class="eb-k">🥉 3순위 LT301</div>
+          <div class="eb-v">313+8</div>
         </div>
       </div>
       <div style="margin-top:12px;">
-        <div class="time-row"><span>2019 / 2020 / 2021년</span><span class="time-val">80 / 64 / 90개</span></div>
-        <div class="time-row"><span>2022 / 2024년 (2023 없음)</span><span class="time-val">38 / 58개</span></div>
-        <div class="time-row"><span>2025 / 2026년</span><span class="time-val">69 / 65개</span></div>
+        <div class="time-row"><span>🥇 LT502 전체 (001~620 · 시험지 24쪽)</span><span class="time-val">4,320개</span></div>
+        <div class="time-row"><span>🥈 LT201 차집합 (502 제외 · 6쪽)</span><span class="time-val">950 + 복습 12</span></div>
+        <div class="time-row"><span>🥉 LT301 차집합 (502·201 제외 · 2쪽)</span><span class="time-val">313 + 복습 8</span></div>
+        <div class="time-row"><span>시험지 총량</span><span class="time-val">32쪽 · 양면 16장</span></div>
       </div>
       <p style="font-size:12px;color:var(--ink-muted);margin:9px 0 0;">
-        연도별 표시 합계는 464개(13개 단어가 두 연도에 걸쳐 등장), 고유 신규 단어는 <strong>정확히 451개</strong>예요. `외대 핵심 1200`·`확장 710`은 삭제 완료!
+        LT502 하나만 외워도 다른 6권의 단어 <strong>3,143개</strong>를 함께 외우는 셈! 301에만 남는 최근 3개년 선지 어휘 6개(ameliorate · apprehend · condense · impervious · indistinct · inertia)도 3순위에 포함돼 있어요. 시험지는 A4 4단 · 한 쪽 180개 · 반 쪽(2단) 90개이고, 표시된 앱 번호(No.)는 단어 수 비례로 계산한 ≈값이에요.
       </p>
     </div>
 
     <div class="card">
       <h2 class="section-title">기억해 둘 핵심 원칙</h2>
       <div style="font-size:13.5px;display:flex;flex-direction:column;gap:8px;color:var(--ink);">
-        <div><strong>1. 망한 날도 0%로 끊지 않기</strong> — 힘든 날엔 ‘최소 모드’ 켜고 귀로 듣는 어휘 분량만 완주해도 성공이에요.</div>
-        <div><strong>2. 101~601은 귀+눈 빠른 회독</strong> — 모르는 것만 <code>⭐ 별표</code> 찍고, 겹치는 단어는 LT끼리 진도가 자동 연동돼요.</div>
-        <div><strong>3. 기출은 시간 재고, 복습은 이유 적기</strong> — 왜 틀렸는지(어휘/논리 전환/시간 부족) 1줄만 남겨도 점수가 달라져요.</div>
+        <div><strong>1. 502 → 201 → 301, 이 순서 하나만</strong> — 다른 책 6권은 다시 안 펴도 돼요. 최종 단어장 5,603개면 끝!</div>
+        <div><strong>2. 망한 날도 0%로 끊지 않기</strong> — 힘든 날엔 ‘최소 모드’ 켜고 그날 LT502 분량(2쪽·360개)만 해도 성공이에요.</div>
+        <div><strong>3. 아는 단어는 패스, 모르는 것만 ⭐</strong> — ⭐별표만 모아 2회독·3회독. 시험지는 종이, 반복은 로트어휘 자동재생으로.</div>
+        <div><strong>4. 기출은 시간 재고, 복습은 이유 적기</strong> — 왜 틀렸는지(어휘/논리 전환/시간 부족) 1줄만 남겨도 점수가 달라져요.</div>
       </div>
     </div>
   </section>
@@ -1013,171 +1138,158 @@ html, body {
 
 <script>
 const PHASES = [
-  {
-    id: 1,
-    name: "Phase 1 · 기출 2022~2025 + LT502·301·501 + 외대 신규단어",
-    range: "12/24 ~ 12/31 (8일)",
-    desc: "LT502·LT301·LT501과 `한국외대 신규단어(451개)` 전 연도를 끝내고, 최근 5개년 기출(2022~2025·HUM 7회분)을 달리는 구간"
-  },
-  {
-    id: 2,
-    name: "Phase 2 · 5개년 기출 완주 + LT401·201·101·601 + 오답 1차",
-    range: "1/1 ~ 1/9 (9일)",
-    desc: "LT401·LT201·LT101·LT601 전권 회독 + 최근 5개년 기출 10회분(500제) 1회독과 전 연도 오답 정리를 끝내는 구간"
-  },
-  {
-    id: 3,
-    name: "Phase 3 · 중앙대 실전 + 외대 서류 + 5개년 2회독",
-    range: "1/10 ~ 1/12 (3일)",
-    desc: "중앙대 필기를 실전 리허설처럼 치르고, 외대 서류 PDF 업로드와 별표/5개년 2회독 압축"
-  },
-  {
-    id: 4,
-    name: "Phase 4 · 파이널 압축 & D-DAY",
-    range: "1/13 ~ 1/17 (5일)",
-    desc: "11,430단어 중 끝까지 안 외워진 별표 + 5개년 오답만 회독하며 시험장 들어가는 구간"
-  }
+  { id: 1, name: "Phase 1 · 🥇 1순위 LT502 4,320개 1회독 + 외대 기출", range: "12/26 ~ 1/5 (11일)", desc: "최종 단어장 1순위 LT502(001~620 · 4,320개 · 시험지 24쪽)를 11일 동안 1회독. 하루 360~450개(2~2.5쪽 · 2단 반=90개) + 한국외대 최근 5개년 기출 1회분씩 병행" },
+  { id: 2, name: "Phase 2 · 🥈 2순위 LT201 950+복습 12개 1회독", range: "1/6 ~ 1/8 (3일)", desc: "502와 겹치는 단어를 뺀 2순위 LT201(본문 950 + 별도 복습 12 = 962개 · 시험지 6쪽)를 하루 2쪽씩 3일 완주 + LT502 별표·오답 1회" },
+  { id: 3, name: "Phase 3 · 🥉 3순위 LT301 313+복습 8개 1회독", range: "1/9 (1일)", desc: "502·201을 뺀 마지막 3순위 LT301(본문 313 + 별도 복습 8 = 321개 · 시험지 2쪽) 완주 → 5,603개 1회독 끝! 내일 중앙대 필기 컨디션 관리" },
+  { id: 4, name: "Phase 4 · 중앙대 필기 시험일", range: "1/10 (일) · 1일", desc: "중앙대 편입 필기(외대 실전 리허설). 단어는 무리하지 말고 LT502 별표만 가볍게 훑은 뒤 푹 쉬기" },
+  { id: 5, name: "Phase 5 · 🔁 오답·별표 회독 + 시험지 2회독 + 서류·수험표", range: "1/11 ~ 1/16 (6일)", desc: "5,603개 ⭐별표·오답 회독 + 시험지 32쪽 2회독 + 실전 기출 파이널. 1/11~15 외대 서류 업로드, 1/13 수험표 출력" },
+  { id: 6, name: "D-DAY · 한국외대 필기", range: "1/17 (일) · 1일", desc: "서울캠퍼스 영어통번역학과 영어 50문항 / 60분. 시험 직전 301 핵심 6단어 + 별표만 눈도장" },
 ];
 
 const PLAN = [
-  { date:"2026-12-24", label:"12/24", dow:"목", d:"D-24", phase:1, title:"개같이 START · LT502 (1/4) & 2022-HUM", tip:"12/23은 푹 쉬었고 오늘부터 D-24 진짜 시작! 제일 큰 산 LT502부터 자동재생 귀공부로 가볍게 출발!", tasks:[
-    {tag:"voca", cat:"LT", time:"60분", text:"LT502 · No. 1~155 (1/4)", sub:"자동재생 + 초록불은 쭉 패스!", min:true},
-    {tag:"voca", cat:"신규", time:"20분", text:"한국외대 신규단어 · 2019·2020년 (144개)", sub:"LT에 없는 진짜 신규 단어 빠르게 훑기"},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2022-HUM 풀기 (5개년 #1)", sub:"로트독해 · 60분 타이머 & 시간 부족 체크"}
+  { date:"2026-12-26", label:"12/26", dow:"토", d:"D-22", phase:1, title:"개같이 재시작 · LT502 p.1~2 & 2022-HUM", tip:"오늘부터 D-22 새 코스! 12/24~25에 이미 푼 기출 회차가 있으면 그 회차는 건너뛰고 다음 회차부터 푸세요. 새 시험지 A4 4단 = 한 쪽 180개 · 2단(반 쪽) 90개예요.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.1~2 (360개)", sub: "앱 번호 ≈1~52 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2022-HUM 풀기 (5개년 #1)", sub: "로트독해 · 60분 타이머 · 시간 부족 체크" },
+    { tag: "voca", cat: "복습", time: "15분", text: "오늘 틀린 단어 ⭐ 별표 정리", sub: "로트어휘에서 별표만 남기기" }
   ]},
-  { date:"2026-12-25", label:"12/25", dow:"금", d:"D-23", phase:1, title:"LT502 (2/4) & 2022-SCI", tip:"크리스마스에도 흐름만 유지! 오늘 LT502 310번까지 넘기면 절반 돌파예요.", tasks:[
-    {tag:"voca", cat:"LT", time:"60분", text:"LT502 · No. 156~310 (2/4)", sub:"LT502 절반 돌파!", min:true},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2022-SCI 풀기 (5개년 #2)", sub:"60분 실전 리듬 유지"},
-    {tag:"voca", cat:"복습", time:"15분", text:"2022 기출 어휘·논리 오답 훑기", sub:"모르는 선지 뜻만 빠르게"}
+  { date:"2026-12-27", label:"12/27", dow:"일", d:"D-21", phase:1, title:"LT502 p.3~4 & 2022-SCI", tip:"주말엔 기출 1회분 + LT502 2쪽. 자동재생으로 귀 먼저 뚫어 두면 훨씬 빨라요.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.3~4 (360개)", sub: "앱 번호 ≈53~103 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2022-SCI 풀기 (5개년 #2)", sub: "60분 실전 리듬 유지" },
+    { tag: "admin", cat: "점검", time: "3분", text: "우리WON뱅킹 탁상달력 응모 마감 확인", sub: "12/27 마감 · 쉬는 틈에 1분" }
   ]},
-  { date:"2026-12-26", label:"12/26", dow:"토", d:"D-22", phase:1, title:"LT502 (3/4) & 2023-HUM", tip:"주말엔 분량 제일 많은 2021년(90개)만 가볍게 챙겨 두기!", tasks:[
-    {tag:"voca", cat:"LT", time:"60분", text:"LT502 · No. 311~465 (3/4)", sub:"자동재생 1.3~1.4x · 모르는 것만 ⭐", min:true},
-    {tag:"voca", cat:"신규", time:"15분", text:"한국외대 신규단어 · 2021년 (90개)", sub:"연도 중 가장 많지만 15분 컷!"},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2023-HUM 풀기 (5개년 #3)", sub:"못 푼 문항 번호 체크"}
+  { date:"2026-12-28", label:"12/28", dow:"월", d:"D-20", phase:1, title:"LT502 p.5~7 & 2023-HUM", tip:"오늘은 2.5쪽(450개). 모르는 단어만 ⭐ 찍고 아는 단어는 과감히 패스!", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.5~6 + p.7 앞 2단 (450개)", sub: "앱 번호 ≈104~168 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 450, pg: 2.5 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2023-HUM 풀기 (5개년 #3)", sub: "못 푼 문항 번호 체크" }
   ]},
-  { date:"2026-12-27", label:"12/27", dow:"일", d:"D-21", phase:1, title:"D-21 · LT502 완주 & 2023-SCI", tip:"3주 전! 오늘 LT502 완주하면 제일 큰 산부터 먼저 넘어요.", tasks:[
-    {tag:"voca", cat:"LT", time:"60분", text:"LT502 · No. 466~620 완주 🎉", sub:"LT502 4,320단어 1회독 클리어!", min:true},
-    {tag:"voca", cat:"신규", time:"8분", text:"한국외대 신규단어 · 2022년 (38개)", sub:"제일 짧아서 5분 컷!"},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2023-SCI 풀기 (5개년 #4)", sub:"50문항 60분 배분 점검"},
-    {tag:"admin", cat:"점검", time:"3분", text:"우리WON뱅킹 탁상달력 응모 마감 확인", sub:"12/27 마감 · 쉬는 틈에 1분"}
+  { date:"2026-12-29", label:"12/29", dow:"화", d:"D-19", phase:1, title:"LT502 p.7~9 & 2023-SCI", tip:"아침 9시 동탄 84B 당첨자 발표 확인도 챙기기 · 🟢 재당첨제한 없음.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.7 뒤 2단 ~ p.9 앞 2단 (360개)", sub: "앱 번호 ≈169~220 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2023-SCI 풀기 (5개년 #4)", sub: "50문항 60분 배분 점검" },
+    { tag: "admin", cat: "발표", time: "2분", text: "동탄 금강펜테리움 6차(84B) 당첨자 발표 확인", sub: "09:00 청약홈 · 🟢 재당첨제한 없음 · 1,103세대·14개동 · 거주의무 5년(3년 유예 2029-01)" }
   ]},
-  { date:"2026-12-28", label:"12/28", dow:"월", d:"D-20", phase:1, title:"LT301 전반 & 2024-HUM", tip:"LT301은 번호별(No.1~70)이라 35번씩 딱 반 나누면 깔끔해요!", tasks:[
-    {tag:"voca", cat:"LT", time:"55분", text:"LT301 · No. 1~35", sub:"자동재생 + 모르는 것만 ⭐", min:true},
-    {tag:"voca", cat:"신규", time:"12분", text:"한국외대 신규단어 · 2024년 (58개)", sub:"2023년 시트는 없음"},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2024-HUM 풀기 (5개년 #5)", sub:"오답 유형 통계 확인"}
+  { date:"2026-12-30", label:"12/30", dow:"수", d:"D-18", phase:1, title:"LT502 p.9~11 & 2024-HUM", tip:"이번 주 가장 큰 산인 2024 기출 시작! 오답은 어휘/논리/시간 셋 중 하나로 표시해 두기.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.9 뒤 2단 ~ p.11 (450개)", sub: "앱 번호 ≈221~284 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 450, pg: 2.5 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2024-HUM 풀기 (5개년 #5)", sub: "오답 유형 통계 확인" }
   ]},
-  { date:"2026-12-29", label:"12/29", dow:"화", d:"D-19", phase:1, title:"LT301 완주 & 2024-SCI", tip:"LT301은 LT502와 1,831단어가 겹쳐서 이미 본 단어라 회독이 훨씬 빨라요! 아침 9시 동탄 발표도 챙기기 · 🟢 재당첨제한 없음.", tasks:[
-    {tag:"voca", cat:"LT", time:"55분", text:"LT301 · No. 36~70 완주 🎉", sub:"LT301 1회독 클리어!", min:true},
-    {tag:"voca", cat:"신규", time:"12분", text:"한국외대 신규단어 · 2025년 (69개)", sub:"모르는 것만 ⭐"},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2024-SCI 풀기 (5개년 #6)", sub:"60분 타이머 엄수"},
-    {tag:"admin", cat:"발표", time:"2분", text:"동탄 금강펜테리움 6차(84B) 당첨자 발표 확인", sub:"09:00 청약홈 · 🟢 재당첨제한 없음 · 1,103세대·14개동 · 거주의무 5년(3년 유예 2029-01)"}
+  { date:"2026-12-31", label:"12/31", dow:"목", d:"D-17", phase:1, title:"2026 마지막 날 · LT502 p.12~13 & 2024-SCI", tip:"올해 마지막 날까지 LT502 절반(2,340개) 돌파! 별표 1차 회독도 같이.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.12~13 (360개)", sub: "앱 번호 ≈285~336 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2024-SCI 풀기 (5개년 #6)", sub: "60분 타이머 엄수" },
+    { tag: "voca", cat: "복습", time: "20분", text: "LT502 ⭐ 별표 1차 회독 (p.1~13)", sub: "확실히 아는 별표는 과감히 해제" }
   ]},
-  { date:"2026-12-30", label:"12/30", dow:"수", d:"D-18", phase:1, title:"LT501 전반 & 외대 신규단어 완주!", tip:"오늘 `한국외대 신규단어` 전 연도(451개 고유) 1회독 끝!", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT501 · Day 1~15", sub:"숙어·관용구 포함이라 귀로 쭉 듣기!", min:true},
-    {tag:"voca", cat:"신규", time:"12분", text:"한국외대 신규단어 · 2026년 완주 🎉 (65개)", sub:"고유 451단어 1회독 클리어!"},
-    {tag:"read", cat:"오답", time:"35분", text:"2022~2024 기출 오답 15~20문제 재풀이", sub:"중간 점검 복습"}
+  { date:"2027-01-01", label:"1/1", dow:"금", d:"D-16", phase:1, title:"새해 첫날 · LT502 p.14~16 & 2025-HUM", tip:"2027년 첫날! LT502 2,790개 돌파하면 남은 건 1,530개뿐이에요.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.14~15 + p.16 앞 2단 (450개)", sub: "앱 번호 ≈337~400 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 450, pg: 2.5 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2025-HUM 풀기 (5개년 #7)", sub: "최신 난이도·지문 길이 체감" }
   ]},
-  { date:"2026-12-31", label:"12/31", dow:"목", d:"D-17", phase:1, title:"2026 마지막 날 · LT501 완주 & 2025-HUM", tip:"올해 마지막 날에 LT502·301·501 3권 + 신규 451개 + 5개년 7회분 클리어!", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT501 · Day 16~30 완주 🎉", sub:"LT501 1회독 클리어!", min:true},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2025-HUM 풀기 (5개년 #7)", sub:"최신 난이도·지문 길이 체감"},
-    {tag:"voca", cat:"복습", time:"20분", text:"한국외대 신규단어 ⭐ 별표 훑기", sub:"확실히 아는 별표 해제"}
+  { date:"2027-01-02", label:"1/2", dow:"토", d:"D-15", phase:1, title:"보름 전 · LT502 p.16~18 & 2025-SCI", tip:"보름 남았어요! 2026 기출 2회분만 남았습니다.", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.16 뒤 2단 ~ p.18 앞 2단 (360개)", sub: "앱 번호 ≈401~452 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2025-SCI 풀기 (5개년 #8)", sub: "실전 시간 배분 적용" }
   ]},
-  { date:"2027-01-01", label:"1/1", dow:"금", d:"D-16", phase:2, title:"새해 첫날 · LT401 전반 & 2025-SCI", tip:"2027년 첫날! 이제 LT401·201·101·601과 2026 기출 2회분만 남았어요.", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT401 · Day 1~10", sub:"자동재생 귀공부 + 별표", min:true},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2025-SCI 풀기 (5개년 #8)", sub:"실전 시간 배분 적용"},
-    {tag:"read", cat:"오답", time:"20분", text:"2025 기출 오답 이유 1줄 메모", sub:"어휘 / 논리 / 시간 부족 체크"}
+  { date:"2027-01-03", label:"1/3", dow:"일", d:"D-14", phase:1, title:"D-14 · LT502 p.18~20 & 2026-T1", tip:"기출 9회차째. 오늘까지 5개년 기출 9회분 완주!", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.18 뒤 2단 ~ p.20 (450개)", sub: "앱 번호 ≈453~517 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 450, pg: 2.5 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2026-T1 풀기 (5개년 #9)", sub: "마킹 시간 5분 확보" }
   ]},
-  { date:"2027-01-02", label:"1/2", dow:"토", d:"D-15", phase:2, title:"보름 전 · LT401 완주 & 2026-T1", tip:"보름 남았어요! LT401 오늘 끝내면 4권 클리어.", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT401 · Day 11~20 완주 🎉", sub:"LT401 1회독 클리어!", min:true},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2026-T1 풀기 (5개년 #9)", sub:"마킹 시간 5분 확보"},
-    {tag:"voca", cat:"복습", time:"15분", text:"한국외대 신규단어 2019~2022 2회독", sub:"전체 합쳐 272단어라 금방!"}
+  { date:"2027-01-04", label:"1/4", dow:"월", d:"D-13", phase:1, title:"LT502 p.21~22 & 2026-T2 (5개년 1회독 완주!)", tip:"오늘 2026-T2까지 풀면 최근 5개년 10회분(500제) 1회독 클리어!", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.21~22 (360개)", sub: "앱 번호 ≈518~568 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2026-T2 풀기 (5개년 #10)", sub: "검수 완료 기준 · Q32만 해석 여지 참고" }
   ]},
-  { date:"2027-01-03", label:"1/3", dow:"일", d:"D-14", phase:2, title:"D-14 · LT201 전반 & 5개년 완주!!", tip:"오늘 `2026-T2`까지 풀면 최근 5개년 10회분(500제) 1회독 클리어!!", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT201 · Day 1~10", sub:"절반 돌파! 1.3x 자동재생 추천", min:true},
-    {tag:"read", cat:"기출", time:"60분", text:"한국외대 2026-T2 풀기 (5개년 완주 🎉)", sub:"검수 완료 기준 · Q32만 해석 여지 참고"},
-    {tag:"voca", cat:"복습", time:"15분", text:"한국외대 신규단어 2024~2026 2회독", sub:"192단어 가볍게 귀로 훑기"}
+  { date:"2027-01-05", label:"1/5", dow:"화", d:"D-12", phase:1, title:"🥇 LT502 4,320개 1회독 완주! & 5개년 오답 정리", tip:"오늘 LT502 p.23~24까지 끝내면 최종 단어장의 3/4(4,320개)이 끝나요. 내일부터는 2순위 LT201 962개만!", tasks:[
+    { tag: "voca", cat: "🥇 1순위", time: "60분", text: "LT502 · 시험지 p.23~24 (360개)", sub: "앱 번호 ≈569~620 · 자동재생 1.2~1.3x · 모르는 것만 ⭐", min: true, w: { p: 1, n: 360, pg: 2 } },
+    { tag: "voca", cat: "복습", time: "25분", text: "LT502 ⭐ 별표 1회독 (p.1~24)", sub: "4,320개 중 안 외워진 것만 압축" }
   ]},
-  { date:"2027-01-04", label:"1/4", dow:"월", d:"D-13", phase:2, title:"LT201 완주 & 2022~2023 오답", tip:"5개년 기출을 줄였으니, 아낀 시간을 전부 '오답 완벽 복습'에 써요! 오늘 LT201도 클리어!", tasks:[
-    {tag:"voca", cat:"LT", time:"50분", text:"LT201 · Day 11~20 완주 🎉", sub:"LT201 1회독 클리어!", min:true},
-    {tag:"read", cat:"오답", time:"55분", text:"2022~2023 기출 오답 집중 재풀이", sub:"헷갈린 선지 2개 근거 확인"}
+  { date:"2027-01-06", label:"1/6", dow:"수", d:"D-11", phase:2, title:"🥈 2순위 LT201 START · p.1~2 (360개)", tip:"이제 502에서 겹치는 단어를 뺀 2순위 LT201(950+복습 12)만! 502를 이미 봐서 훨씬 수월해요.", tasks:[
+    { tag: "voca", cat: "🥈 2순위", time: "60분", text: "LT201 · 시험지 p.1~2 (360개)", sub: "502 차집합 · 자동재생 1.3x · 모르는 것만 ⭐", min: true, w: { p: 2, n: 360, pg: 2 } },
+    { tag: "voca", cat: "복습", time: "25분", text: "LT502 ⭐ 별표 1회독 (p.1~12)", sub: "외워진 별표는 해제" },
+    { tag: "read", cat: "오답", time: "30분", text: "5개년 기출 오답 다시 풀기 · 2022~2023", sub: "틀린 문제 위주로 근거 확인" }
   ]},
-  { date:"2027-01-05", label:"1/5", dow:"화", d:"D-12", phase:2, title:"LT101 전반 & 2024~2025 오답", tip:"LT101은 LT502와 846단어가 겹쳐서 이미 본 단어라 회독 속도가 훨씬 빨라요!", tasks:[
-    {tag:"voca", cat:"LT", time:"45분", text:"LT101 · Day 1~10", sub:"로트어휘 자동재생 1.2~1.3x · 모르는 것만 ⭐", min:true},
-    {tag:"read", cat:"오답", time:"55분", text:"2024~2025 기출 오답 집중 재풀이", sub:"최근 출제 패턴 단서 정리"},
-    {tag:"read", cat:"독해", time:"15분", text:"아침 편입독해 1~2편 눈도장", sub:"지문 호흡 유지"}
+  { date:"2027-01-07", label:"1/7", dow:"목", d:"D-10", phase:2, title:"LT201 p.3~4 (360개) & LT502 별표 마무리", tip:"D-10! LT201 절반 넘어가고 오늘 LT502 별표 1회독이 끝나요.", tasks:[
+    { tag: "voca", cat: "🥈 2순위", time: "60분", text: "LT201 · 시험지 p.3~4 (360개)", sub: "502 차집합 · 2단(반 쪽)=90개", min: true, w: { p: 2, n: 360, pg: 2 } },
+    { tag: "voca", cat: "복습", time: "25분", text: "LT502 ⭐ 별표 1회독 (p.13~24)", sub: "오늘로 502 별표 1회독 끝" },
+    { tag: "read", cat: "오답", time: "30분", text: "5개년 기출 오답 다시 풀기 · 2024~2025", sub: "최근 출제 패턴 단서 정리" }
   ]},
-  { date:"2027-01-06", label:"1/6", dow:"수", d:"D-11", phase:2, title:"LT101 완주!! & 2026 오답", tip:"오늘 LT101(Day 20) 완주하면 6권 클리어! 남은 건 LT601뿐이에요.", tasks:[
-    {tag:"voca", cat:"LT", time:"45분", text:"LT101 · Day 11~20 완주 🎉", sub:"LT101 1회독 클리어!", min:true},
-    {tag:"read", cat:"오답", time:"50분", text:"2026-T1 · T2 오답 집중 재풀이", sub:"최신 기출은 100% 내 걸로"},
-    {tag:"voca", cat:"복습", time:"15분", text:"오늘 틀린·헷갈린 단어 ⭐ 정리", sub:"취약 단어만 압축"}
+  { date:"2027-01-08", label:"1/8", dow:"금", d:"D-9", phase:2, title:"🥈 LT201 완주 (950+복습 12) · 5,603개 2/3 완료", tip:"오늘 p.5~6에는 본문 230개 + 마지막 쪽 별도 복습 12개가 있어요. 별표·하이픈·띄어쓰기 차이로 중복된 12개니 한 번 더 눈도장!", tasks:[
+    { tag: "voca", cat: "🥈 2순위", time: "50분", text: "LT201 · 시험지 p.5~6 (본문 230개 + 복습 12개 = 242개)", sub: "복습 12개는 마지막 쪽에 별도 배치 · 2순위 완주 🎉", min: true, w: { p: 2, n: 242, pg: 2 } },
+    { tag: "voca", cat: "복습", time: "15분", text: "201 ⭐ 별표 + 복습 12개 정리", sub: "확실히 아는 별표 해제" },
+    { tag: "admin", cat: "점검", time: "5분", text: "ChatGPT 갱신 부가세 10% 제외 확인", sub: "1/8 10:00 알림 챙기기" }
   ]},
-  { date:"2027-01-07", label:"1/7", dow:"목", d:"D-10", phase:2, title:"D-10 · LT601 전반 & 취약 유형", tip:"드디어 마지막 권 LT601 진입! 앞자리 바뀌었어요!", tasks:[
-    {tag:"voca", cat:"LT", time:"55분", text:"LT601 · Page 1~15", sub:"LT502와 956개 겹쳐서 속도 쑥쑥!", min:true},
-    {tag:"read", cat:"약점", time:"50분", text:"로트독해 외대 취약 유형 30문항", sub:"논리/어법/독해 중 최약체"},
-    {tag:"read", cat:"오답", time:"20분", text:"시간 배분 전략 재점검", sub:"어휘·논리·독해 60분 루틴"}
+  { date:"2027-01-09", label:"1/9", dow:"토", d:"D-8", phase:3, title:"🥉 LT301 313+복습 8 완주! → 5,603개 1회독 끝", tip:"오늘 LT301 2쪽으로 마지막 3순위까지 끝내면 5,603단어 1회독 완주! 내일 중앙대 필기니 밤새지 말고 일찍 주무세요.", tasks:[
+    { tag: "voca", cat: "🥉 3순위", time: "55분", text: "LT301 · 시험지 p.1~2 (313개 + 복습 8개)", sub: "502·201 차집합 · 5,603개 1회독 완주 🎉", min: true, w: { p: 3, n: 321, pg: 2 } },
+    { tag: "voca", cat: "복습", time: "20분", text: "LT502·201 ⭐ 별표만 1회 훑기", sub: "뇌 피로 안 쌓이게 가볍게" },
+    { tag: "admin", cat: "준비", time: "15분", text: "중앙대 수험표·신분증·필기구·시계 챙기기", sub: "내일 동선 확인" }
   ]},
-  { date:"2027-01-08", label:"1/8", dow:"금", d:"D-9", phase:2, title:"11,430단어 전권 완주!! 🔥", tip:"오늘 LT601까지 끝내면 11,430단어 전권 + 5개년 기출 + 오답 1차 ALL CLEAR!", tasks:[
-    {tag:"voca", cat:"LT", time:"55분", text:"LT601 · Page 16~29 완주 🎉", sub:"LT101~601 10,979단어 전권 완주!", min:true},
-    {tag:"read", cat:"실전", time:"60분", text:"5개년 오답 모의 50문항 타임어택", sub:"실전과 똑같이 시간 재기"},
-    {tag:"admin", cat:"점검", time:"5분", text:"ChatGPT 갱신 부가세 10% 제외 확인", sub:"1/8 10:00 알림 챙기기"}
+  { date:"2027-01-10", label:"1/10", dow:"일", d:"D-7", phase:4, title:"중앙대 필기 시험날 🔥", tip:"외대 1주일 전 최고의 실전 경험! 단어는 무리하지 말고, 시험 끝나고는 푹 쉬고 멘탈만 챙기기.", tasks:[
+    { tag: "exam", cat: "실전", time: "종일", text: "중앙대 편입 필기 응시", sub: "시험장 리듬·마킹·멘탈 완벽 리허설", min: true },
+    { tag: "voca", cat: "복습", time: "20분", text: "LT502 ⭐ 별표만 가볍게 청취", sub: "단어 무리 X · 귀만 열어 두기" },
+    { tag: "admin", cat: "회복", time: "저녁", text: "시험 끝나고 맛있는 거 먹고 푹 쉬기", sub: "채점·커뮤 안 봐도 돼요. 외대가 남았어요!" }
   ]},
-  { date:"2027-01-09", label:"1/9", dow:"토", d:"D-8", phase:2, title:"중앙대 전날 · 가볍게 컨디션 관리", tip:"내일 중앙대 시험을 외대 실전 리허설 삼아요! 밤새지 말고 일찍 주무시기.", tasks:[
-    {tag:"voca", cat:"복습", time:"25분", text:"한국외대 신규단어 ⭐ 별표 가볍게 청취", sub:"뇌 피로 안 쌓이게", min:true},
-    {tag:"admin", cat:"준비", time:"15분", text:"중앙대 수험표·신분증·필기구·시계 챙기기", sub:"내일 동선 확인"},
-    {tag:"read", cat:"가볍게", time:"20분", text:"5개년 오답노트 눈으로만 훑기", sub:"일찍 자는 게 내일 점수 +5점"}
+  { date:"2027-01-11", label:"1/11", dow:"월", d:"D-6", phase:5, title:"외대 서류 업로드 & LT502 별표 회독 START", tip: "성적증명서 등 제출 서류를 PDF 1개로 묶어서 업로드! 오늘 10:00 업로드 오픈.", tasks:[
+    { tag: "admin", cat: "서류", time: "30분", text: "외대 서류 PDF 준비·업로드 (1/11 10:00 ~ 1/15 17:00)", sub: "전적대 2곳 서류 모두 포함 확인", min: true },
+    { tag: "voca", cat: "회독", time: "40분", text: "🥇 LT502 ⭐ 별표·오답 1회독 · p.1~12", sub: "모르는 것만 모아 1회전" },
+    { tag: "read", cat: "오답", time: "45분", text: "5개년 2회독 · 2022~2023 틀린 문제 재풀이", sub: "기출 2회독 시작" }
   ]},
-  { date:"2027-01-10", label:"1/10", dow:"일", d:"D-7", phase:3, title:"중앙대 필기 시험날 🔥", tip:"외대 1주일 전 최고의 실전 경험! 시험 끝나고는 푹 쉬고 멘탈만 챙기기.", tasks:[
-    {tag:"exam", cat:"실전", time:"종일", text:"중앙대 편입 필기 응시", sub:"시험장 리듬·마킹·멘탈 완벽 리허설", min:true},
-    {tag:"admin", cat:"회복", time:"저녁", text:"시험 끝나고 맛있는 거 먹고 푹 쉬기", sub:"채점·커뮤 안 봐도 돼요. 외대가 남았어요!"}
+  { date:"2027-01-12", label:"1/12", dow:"화", d:"D-5", phase:5, title:"LT502 별표 완주 & 201·301 별표 회독", tip:"로트독해 유형별 모아 풀기에서 제일 아픈 1~2유형만 집중 타격!", tasks:[
+    { tag: "voca", cat: "회독", time: "40분", text: "🥇 LT502 ⭐ 별표·오답 1회독 · p.13~24", sub: "외워진 별표는 과감히 해제!", min: true },
+    { tag: "voca", cat: "회독", time: "25분", text: "🥈 201 · 🥉 301 ⭐ 별표만 1회독", sub: "962+321개 중 별표만 모아서" },
+    { tag: "read", cat: "오답", time: "45분", text: "5개년 2회독 · 2024~2025 틀린 문제 재풀이", sub: "맞힐 때까지 다시 확인" }
   ]},
-  { date:"2027-01-11", label:"1/11", dow:"월", d:"D-6", phase:3, title:"외대 서류 업로드 & 5개년 2회독 START", tip:"성적증명서 등 제출 서류를 PDF 1개로 묶어서 업로드! 전적대 2곳 서류 모두 챙기기.", tasks:[
-    {tag:"admin", cat:"서류", time:"30분", text:"외대 서류 PDF 준비·업로드 (1/11 10:00 ~ 1/15 17:00)", sub:"전적대 2곳 서류 모두 포함 확인", min:true},
-    {tag:"voca", cat:"회독", time:"40분", text:"LT101~601 ⭐ 별표 단어 2회독 (전반)", sub:"모르는 것만 모아 1회전"},
-    {tag:"read", cat:"오답", time:"50분", text:"5개년 2회독 · 2022~2023 틀린 문제 재풀이", sub:"기출 2회독 시작"}
+  { date:"2027-01-13", label:"1/13", dow:"수", d:"D-4", phase:5, title:"수험표 오픈 · 시험지 2회독 START", tip:"오늘부터 외대 수험표 출력 가능! 고사장 위치와 교통편까지 미리 봐 두기.", tasks:[
+    { tag: "admin", cat: "서류", time: "15분", text: "외대 수험표 출력 & 고사장 위치 확인", sub: "서울캠퍼스 · 이동 시간 체크", min: true },
+    { tag: "voca", cat: "회독", time: "50분", text: "시험지 2회독 · 🥇 LT502 p.1~12 (2,160개)", sub: "아는 단어는 패스, 오답·별표만 다시 표시" },
+    { tag: "read", cat: "오답", time: "45분", text: "5개년 2회독 · 2026-T1·T2 오답 마무리", sub: "최근 출제 감각 고정" }
   ]},
-  { date:"2027-01-12", label:"1/12", dow:"화", d:"D-5", phase:3, title:"5개년 2회독 (2024~2025) & 별표 2회독", tip:"로트독해 유형별 모아 풀기에서 제일 아픈 1~2유형만 집중 타격!", tasks:[
-    {tag:"voca", cat:"회독", time:"40분", text:"LT101~601 ⭐ 별표 단어 2회독 (후반)", sub:"외워진 별표는 과감히 해제!", min:true},
-    {tag:"read", cat:"오답", time:"50분", text:"5개년 2회독 · 2024~2025 틀린 문제 재풀이", sub:"맞힐 때까지 다시 확인"},
-    {tag:"read", cat:"약점", time:"30분", text:"로트독해 외대 취약 유형 20문항", sub:"논리/어법/독해 중 최약체"}
+  { date:"2027-01-14", label:"1/14", dow:"목", d:"D-3", phase:5, title: "파이널 타임어택 & 휴학 신청", tip: "오늘 재학 중인 대학 휴학(연장) 신청 오픈! 새로운 어려운 문제는 보지 말고 봤던 것만 선명하게.", tasks:[
+    { tag: "admin", cat: "학사", time: "5분", text: "재학 중인 대학 2027-1학기 휴학 신청(연장) · nDRIMS", sub: "1/14~1/20 기간 (1/14 10:00 알림)" },
+    { tag: "voca", cat: "회독", time: "50분", text: "시험지 2회독 · 🥇 LT502 p.13~24 (2,160개)", sub: "아는 단어는 패스 · 24쪽 한 번 더", min: true },
+    { tag: "read", cat: "실전", time: "60분", text: "아껴 둔 5개년 오답 50문항 타임어택", sub: "시간 배분표 그대로 실행" }
   ]},
-  { date:"2027-01-13", label:"1/13", dow:"수", d:"D-4", phase:4, title:"수험표 오픈 · 5개년 2회독 마무리", tip:"오늘부터 외대 수험표 출력 가능! 고사장 위치와 교통편까지 미리 봐 두기.", tasks:[
-    {tag:"admin", cat:"서류", time:"15분", text:"외대 수험표 출력 & 고사장 위치 확인", sub:"서울캠퍼스 · 이동 시간 체크", min:true},
-    {tag:"voca", cat:"회독", time:"30분", text:"한국외대 신규단어(451개) ⭐ 3회독", sub:"연도별 헷갈린 어휘만 압축"},
-    {tag:"read", cat:"오답", time:"50분", text:"5개년 2회독 · 2026-T1·T2 마무리", sub:"최근 출제 감각 고정"}
+  { date:"2027-01-15", label:"1/15", dow:"금", d:"D-2", phase:5, title:"서류 마감 확인 & 201·301 시험지 2회독", tip:"오늘 17:00 외대 서류 업로드 마감! 이미 냈더라도 접속해서 '제출 완료' 두 눈으로 확인!", tasks:[
+    { tag: "admin", cat: "서류", time: "10분", text: "외대 서류 업로드 제출 완료 최종 확인", sub: "마감 17:00 · PDF 파일 제목 확인", min: true },
+    { tag: "voca", cat: "회독", time: "40분", text: "시험지 2회독 · 🥈 LT201 (6쪽) + 🥉 LT301 (2쪽)", sub: "962 + 321개 = 8쪽 · 별표·오답 위주" },
+    { tag: "read", cat: "오답", time: "30분", text: "유독 자주 틀렸던 어법/논리 20문제 눈도장", sub: "자신감 챙기는 용도" }
   ]},
-  { date:"2027-01-14", label:"1/14", dow:"목", d:"D-3", phase:4, title:"D-3 · 파이널 타임어택 & 휴학 신청", tip:"오늘 재학 중인 대학 휴학(연장) 신청 오픈! 새로운 어려운 문제는 보지 말고 봤던 것만 선명하게.", tasks:[
-    {tag:"admin", cat:"학사", time:"5분", text:"재학 중인 대학 2027-1학기 휴학 신청(연장) · nDRIMS", sub:"1/14~1/20 기간 (1/14 10:00 알림)"},
-    {tag:"voca", cat:"복습", time:"35분", text:"최종 ⭐ 별표 50~100단어 반복 청취", sub:"자동재생 1.2x · 귀에 박아두기", min:true},
-    {tag:"read", cat:"실전", time:"60분", text:"아껴 둔 5개년 오답 50문항 타임어택", sub:"시간 배분표 그대로 실행"}
+  { date:"2027-01-16", label:"1/16", dow:"토", d:"D-1", phase:5, title:"전날 · 가볍게 점검 & 일찍 잠들기", tip:"오늘 밤엔 책 덮고 푹 자는 게 최고의 전략이에요. 준비물만 완벽하게 챙겨 두기!", tasks:[
+    { tag: "admin", cat: "준비", time: "15분", text: "수험표·신분증·컴싸·수정테이프·아날로그 시계", sub: "가방에 미리 다 넣어 두기", min: true },
+    { tag: "voca", cat: "복습", time: "20분", text: "최종 ⭐ 별표 단어 1회 가볍게 청취", sub: "새 단어 절대 추가 금지" },
+    { tag: "admin", cat: "회복", time: "밤", text: "알람 2개 맞추고 일찍 취침", sub: "내일 진짜 잘 볼 거예요" }
   ]},
-  { date:"2027-01-15", label:"1/15", dow:"금", d:"D-2", phase:4, title:"서류 마감 최종 확인 & 마무리", tip:"오늘 17:00 외대 서류 업로드 마감! 이미 냈더라도 접속해서 '제출 완료' 두 눈으로 확인!", tasks:[
-    {tag:"admin", cat:"서류", time:"10분", text:"외대 서류 업로드 제출 완료 최종 확인", sub:"마감 17:00 · PDF 파일 제목 확인", min:true},
-    {tag:"voca", cat:"복습", time:"30분", text:"최종 ⭐ 별표 단어 총정리", sub:"외워진 건 지우고 가볍게"},
-    {tag:"read", cat:"오답", time:"30분", text:"유독 자주 틀렸던 어법/논리 20문제 눈도장", sub:"자신감 챙기는 용도"}
+  { date:"2027-01-17", label:"1/17", dow:"일", d:"D-DAY", phase:6, title:"한국외대 영어통번역학과 합격의 날 🔥", tip: "연습한 대로 60분만 침착하게 밀고 나오시면 돼요. 응원해요!", tasks:[
+    { tag: "exam", cat: "실전", time: "오전", text: "아침 가볍게 먹고 고사장 여유 있게 도착", sub: "기다리는 동안 LT301 핵심 6단어(ameliorate·apprehend·condense·impervious·indistinct·inertia) + 별표만 눈도장", min: true },
+    { tag: "exam", cat: "실전", time: "60분", text: "한국외대 필기 50문항 집중 완주!", sub: "막히면 과감히 넘기고 끝까지 다 풀기" },
+    { tag: "admin", cat: "완료", time: "종료 후", text: "오늘의 나 자신에게 무조건 박수 치기 👏", sub: "진짜 개같이 수고하셨습니다!!" }
   ]},
-  { date:"2027-01-16", label:"1/16", dow:"토", d:"D-1", phase:4, title:"전날 · 가볍게 점검 & 일찍 잠들기", tip:"오늘 밤엔 책 덮고 푹 자는 게 최고의 전략이에요. 준비물만 완벽하게 챙겨 두기!", tasks:[
-    {tag:"admin", cat:"준비", time:"15분", text:"수험표·신분증·컴싸·수정테이프·아날로그 시계", sub:"가방에 미리 다 넣어 두기", min:true},
-    {tag:"voca", cat:"복습", time:"20분", text:"최종 ⭐ 별표 단어 1회 가볍게 청취", sub:"새 단어 절대 추가 금지"},
-    {tag:"admin", cat:"회복", time:"밤", text:"알람 2개 맞추고 일찍 취침", sub:"내일 진짜 잘 볼 거예요"}
+];
+
+// 지난 기록 보관함 — 12/24 ~ 12/25 (체크 키 hd25_t_날짜_번호를 그대로 재사용해 기존 체크 보존)
+const ARCHIVE = [
+  { date:"2026-12-24", label:"12/24", dow:"목", d:"D-24", title:"개같이 START · LT502 (1/4) & 2022-HUM", tasks:[
+    { tag: "voca", cat: "LT", time: "60분", text: "LT502 · No. 1~155 (1/4)", sub: "자동재생 + 초록불은 쭉 패스!", min: true },
+    { tag: "voca", cat: "신규", time: "20분", text: "한국외대 신규단어 · 2019·2020년 (144개)", sub: "LT에 없는 진짜 신규 단어 빠르게 훑기" },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2022-HUM 풀기 (5개년 #1)", sub: "로트독해 · 60분 타이머 & 시간 부족 체크" }
   ]},
-  { date:"2027-01-17", label:"1/17", dow:"일", d:"D-DAY", phase:4, title:"한국외대 영어통번역학과 합격의 날 🔥", tip:"연습한 대로 60분만 침착하게 밀고 나오시면 돼요. 응원해요!", tasks:[
-    {tag:"exam", cat:"실전", time:"오전", text:"아침 가볍게 먹고 고사장 여유 있게 도착", sub:"기다리는 동안 최종 ⭐ 별표만 10분", min:true},
-    {tag:"exam", cat:"실전", time:"60분", text:"한국외대 필기 50문항 집중 완주!", sub:"막히면 과감히 넘기고 끝까지 다 풀기"},
-    {tag:"admin", cat:"완료", time:"종료 후", text:"오늘의 나 자신에게 무조건 박수 치기 👏", sub:"진짜 개같이 수고하셨습니다!!"}
-  ]}
+  { date:"2026-12-25", label:"12/25", dow:"금", d:"D-23", title:"LT502 (2/4) & 2022-SCI", tasks:[
+    { tag: "voca", cat: "LT", time: "60분", text: "LT502 · No. 156~310 (2/4)", sub: "LT502 절반 돌파!", min: true },
+    { tag: "read", cat: "기출", time: "60분", text: "한국외대 2022-SCI 풀기 (5개년 #2)", sub: "60분 실전 리듬 유지" },
+    { tag: "voca", cat: "복습", time: "15분", text: "2022 기출 어휘·논리 오답 훑기", sub: "모르는 선지 뜻만 빠르게" }
+  ]},
 ];
 
 const ADMIN_CHECKS = [
-  { id:"adm_hufs_doc", tag:"admin", cat:"서류", text:"외대 서류 1개 PDF 준비 (파일명: 수험번호)", sub:"전적대 2곳 서류 모두 포함 여부 확인" },
-  { id:"adm_hufs_up", tag:"admin", cat:"서류", text:"외대 서류 업로드 완료 (2027.01.11 10:00 ~ 01.15 17:00)", sub:"업로드 후 '제출 완료' 화면 캡처해 두기" },
-  { id:"adm_hufs_ticket", tag:"admin", cat:"수험표", text:"외대 수험표 출력 (2027.01.13 이후)", sub:"고사장 건물·입실 마감 시간 확인" },
-  { id:"adm_cau_ticket", tag:"exam", cat:"중앙대", text:"중앙대 수험표·준비물 확인 (1/10 필기)", sub:"1/10 실전 리허설 완료" },
-  { id:"adm_bag", tag:"admin", cat:"준비물", text:"시험장 4종: 신분증 · 수험표 · 컴싸/수정테이프 · 아날로그 시계", sub:"가방에 미리 넣어 두기" },
-  { id:"adm_lt_101_401", tag:"voca", cat:"완주", text:"로트어휘 · LT502 · 301 · 501 3권 1회독", sub:"12/31 목표" },
-  { id:"adm_lt_501_601", tag:"voca", cat:"완주", text:"로트어휘 · LT401 · 201 · 101 · 601 4권 1회독", sub:"1/8 목표 (LT101~601 총 10,979단어)" },
-  { id:"adm_voca_hufs", tag:"voca", cat:"완주", text:"로트어휘 · 한국외대 신규단어 (고유 451개) 완주", sub:"2019~2026 (2023 제외)" },
-  { id:"adm_read_5yr", tag:"read", cat:"완주", text:"로트독해 · 한국외대 최근 5개년 10회분 (500제) 완주", sub:"2022-HUM ~ 2026-T2 (2회독 포함)" }
+  { id: "adm_hufs_doc", tag: "admin", cat: "서류", text: "외대 서류 1개 PDF 준비 (파일명: 수험번호)", sub: "전적대 2곳 서류 모두 포함 여부 확인" },
+  { id: "adm_hufs_up", tag: "admin", cat: "서류", text: "외대 서류 업로드 완료 (2027.01.11 10:00 ~ 01.15 17:00)", sub: "업로드 후 '제출 완료' 화면 캡처해 두기" },
+  { id: "adm_hufs_ticket", tag: "admin", cat: "수험표", text: "외대 수험표 출력 (2027.01.13 이후)", sub: "고사장 건물·입실 마감 시간 확인" },
+  { id: "adm_cau_ticket", tag: "exam", cat: "중앙대", text: "중앙대 수험표·준비물 확인 (1/10 필기)", sub: "1/10 실전 리허설 완료" },
+  { id: "adm_bag", tag: "admin", cat: "준비물", text: "시험장 4종: 신분증 · 수험표 · 컴싸/수정테이프 · 아날로그 시계", sub: "가방에 미리 넣어 두기" },
+  { id: "adm_lt_502", tag: "voca", cat: "완주", text: "🥇 1순위 LT502 4,320개 1회독 (시험지 24쪽)", sub: "12/26 ~ 1/5 목표" },
+  { id: "adm_lt_201", tag: "voca", cat: "완주", text: "🥈 2순위 LT201 950+복습 12 = 962개 1회독 (시험지 6쪽)", sub: "1/6 ~ 1/8 목표" },
+  { id: "adm_lt_301", tag: "voca", cat: "완주", text: "🥉 3순위 LT301 313+복습 8 = 321개 1회독 (시험지 2쪽)", sub: "1/9 목표 → 5,603개 완주!" },
+  { id: "adm_read_5yr", tag: "read", cat: "완주", text: "로트독해 · 한국외대 최근 5개년 10회분 (500제) 1회독", sub: "12/26 ~ 1/4 · 2회독은 1/11~15" },
+  { id: "adm_sheet_2nd", tag: "voca", cat: "완주", text: "시험지 32쪽 2회독 (502 24쪽 + 201 6쪽 + 301 2쪽)", sub: "1/11 ~ 1/15 파이널" },
 ];
+
+// 5,603개 우선순위 단어·쪽수 합계 (PLAN의 w 값에서 자동 계산)
+const WP_TOTAL = { 1: 0, 2: 0, 3: 0 };
+const WP_PAGES = { 1: 0, 2: 0, 3: 0 };
+PLAN.forEach(day => day.tasks.forEach(t => { if (t.w) { WP_TOTAL[t.w.p] += t.w.n; WP_PAGES[t.w.p] += t.w.pg; } }));
+const W_TOTAL = WP_TOTAL[1] + WP_TOTAL[2] + WP_TOTAL[3];
+const W_PAGES = WP_PAGES[1] + WP_PAGES[2] + WP_PAGES[3];
 
 const EXAM_DATE = new Date("2027-01-17T00:00:00+09:00");
 const CAU_DATE = new Date("2027-01-10T00:00:00+09:00");
@@ -1230,6 +1342,38 @@ function dayProgress(day) {
   return { done, total, all: done === total && total > 0 };
 }
 
+function fmtNum(n) {
+  const v = Math.round(n * 10) / 10;
+  const parts = String(v).split(".");
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return parts.join(".");
+}
+
+function wordProgress() {
+  const done = { 1: 0, 2: 0, 3: 0 };
+  const pages = { 1: 0, 2: 0, 3: 0 };
+  PLAN.forEach(day => day.tasks.forEach((t, i) => {
+    if (t.w && isTaskDone(day.date, i)) { done[t.w.p] += t.w.n; pages[t.w.p] += t.w.pg; }
+  }));
+  return { done, pages, totalDone: done[1] + done[2] + done[3], totalPages: pages[1] + pages[2] + pages[3] };
+}
+
+function renderWordCard(wp) {
+  wp = wp || wordProgress();
+  [1, 2, 3].forEach(p => {
+    const d = wp.done[p], t = WP_TOTAL[p];
+    const pct = t ? Math.round((d / t) * 100) : 0;
+    const numEl = document.getElementById("w-num-" + p);
+    if (numEl) numEl.textContent = `${fmtNum(d)} / ${fmtNum(t)}`;
+    const barEl = document.getElementById("w-bar-" + p);
+    if (barEl) barEl.style.width = `${pct}%`;
+  });
+  const tot = document.getElementById("w-total");
+  if (tot) tot.textContent = `${fmtNum(wp.totalDone)} / ${fmtNum(W_TOTAL)} (${W_TOTAL ? Math.round((wp.totalDone / W_TOTAL) * 100) : 0}%)`;
+  const pg = document.getElementById("w-pages");
+  if (pg) pg.textContent = `시험지 ${fmtNum(wp.totalPages)} / ${fmtNum(W_PAGES)}쪽 · 양면 16장`;
+}
+
 function updateHero() {
   document.getElementById("hero-dday").textContent = getDdayText(EXAM_DATE);
   document.getElementById("hero-cau").textContent = getDdayText(CAU_DATE);
@@ -1240,20 +1384,85 @@ function updateHero() {
     doneT += p.done;
     if (p.all) doneDays++;
   });
-  const pct = totalT ? Math.round((doneT / totalT) * 100) : 0;
   document.getElementById("hero-checks").textContent = `${doneT} / ${totalT}`;
   document.getElementById("hero-days").textContent = `${doneDays} / ${PLAN.length}`;
-  document.getElementById("hero-pct").textContent = `${pct}%`;
-  document.getElementById("hero-bar").style.width = `${pct}%`;
+
+  const wp = wordProgress();
+  const wpct = W_TOTAL ? Math.round((wp.totalDone / W_TOTAL) * 100) : 0;
+  document.getElementById("hero-pct").textContent = `${wpct}%`;
+  document.getElementById("hero-bar").style.width = `${wpct}%`;
+  renderWordCard(wp);
 
   const qEl = document.getElementById("di-quote");
   if (qEl) {
-    if (pct === 100) qEl.textContent = "필승! 전 과정 올클리어!! 당장 한국외대 합격하러 가십시오!";
-    else if (pct >= 70) qEl.textContent = "거의 다 왔습니다! 마지막까지 딴짓 금지, 전원 돌격!";
-    else if (pct >= 30) qEl.textContent = "좋은 페이스입니다! 오늘 체크 안 한 칸, 눈치 보지 말고 채우십시오!";
-    else if (doneT > 0) qEl.textContent = "시동 걸렸습니다! 기세 타서 딱 한 칸만 더 밀어붙이십시오!";
+    if (wpct === 100) qEl.textContent = "필승! 5,603단어 1회독 올클리어!! 당장 한국외대 합격하러 가십시오!";
+    else if (wpct >= 70) qEl.textContent = "거의 다 왔습니다! 마지막까지 딴짓 금지, 전원 돌격!";
+    else if (wpct >= 30) qEl.textContent = "좋은 페이스입니다! 오늘 체크 안 한 칸, 눈치 보지 말고 채우십시오!";
+    else if (wp.totalDone > 0) qEl.textContent = "시동 걸렸습니다! 기세 타서 딱 한 칸만 더 밀어붙이십시오!";
     else qEl.textContent = "필승! 폰 내려놓고 당장 오늘 분량 시작하십시오!";
   }
+}
+
+function escapeHtml(v) {
+  return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function archiveDoneCount() {
+  let done = 0;
+  ARCHIVE.forEach(day => day.tasks.forEach((t, i) => { if (isTaskDone(day.date, i)) done++; }));
+  return done;
+}
+
+function renderArchive() {
+  const wrap = document.getElementById("archive");
+  if (!wrap) return;
+  const prev = wrap.querySelector("details");
+  const wasOpen = prev ? prev.open : false;
+  const body = ARCHIVE.map(day => {
+    const rows = day.tasks.map((t, idx) => {
+      const k = taskKey(day.date, idx);
+      const done = localStorage.getItem(k) === "1";
+      return `<button id="arc-${k}" class="task-item ${done ? "done" : ""}" onclick="toggleArchiveTask('${day.date}', ${idx})">
+        <span class="chk">${done ? "✓" : ""}</span>
+        <span class="task-body">
+          <span class="task-top"><span class="tag ${t.tag}">${t.cat}</span><span class="task-time">${t.time}</span></span>
+          <div class="task-text">${t.text}</div>
+          <div class="task-sub">${t.sub}</div>
+        </span>
+      </button>`;
+    }).join("");
+    const note = localStorage.getItem(noteKey(day.date)) || "";
+    return `<div class="arc-day">
+      <div class="arc-head"><span class="arc-date">${day.d} · ${day.label} (${day.dow})</span><span class="arc-title">${day.title}</span></div>
+      <div class="task-list">${rows}</div>
+      ${note ? `<div class="arc-note">메모: ${escapeHtml(note)}</div>` : ""}
+    </div>`;
+  }).join("");
+  wrap.innerHTML = `<details class="card archive-card">
+    <summary class="archive-sum"><span>📦 지난 기록 보관함 · 12/24~12/25 (2일)</span><span class="arc-badge" id="arc-badge">체크 ${archiveDoneCount()}건 보존</span></summary>
+    <p class="archive-desc">새 D-22 플랜 전에 쓰던 12/24·12/25 체크리스트예요. 예전에 누른 체크는 그대로 남아 있어요(다시 눌러 바꿀 수 있어요).</p>
+    ${body}
+  </details>`;
+  const d = wrap.querySelector("details");
+  if (d) {
+    d.open = wasOpen;
+    d.addEventListener("toggle", () => { wrap.dataset.open = d.open ? "1" : "0"; });
+  }
+}
+
+function toggleArchiveTask(date, idx) {
+  const k = taskKey(date, idx);
+  const next = localStorage.getItem(k) === "1" ? "0" : "1";
+  localStorage.setItem(k, next);
+  const el = document.getElementById("arc-" + k);
+  if (el) {
+    el.classList.toggle("done", next === "1");
+    const chk = el.querySelector(".chk");
+    if (chk) chk.textContent = next === "1" ? "✓" : "";
+  }
+  const badge = document.getElementById("arc-badge");
+  if (badge) badge.textContent = `체크 ${archiveDoneCount()}건 보존`;
+  showToast(next === "1" ? "지난 기록 체크!" : "체크 해제");
 }
 
 function renderDayStrip() {
@@ -1420,6 +1629,7 @@ function renderAll() {
   renderDayCard();
   renderAllPhases();
   renderAdminList();
+  renderArchive();
 }
 
 // Note autosave (on user typing only) — 저장 대기 중에는 날짜를 함께 기억해 날짜 전환 시 엉뚱한 날에 쓰이지 않게 한다
